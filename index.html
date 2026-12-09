@@ -5,7 +5,7 @@
 <title>New Super Agriculture Engineers</title>
 <meta name="claude:search" content="Website for a farm machinery maker: automatic potato planters, potato diggers, potato cutting machine, disc harrow and 9 tine cultivator. Visitors spin a 3D showroom of real machine photos, browse product photos with specs, watch videos of machines in the field and workshop, and send a price inquiry on WhatsApp. Real photo hero, red and green brand colours. A manufacturer catalogue or implement brochure.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-09.5">
+<meta name="build" content="2026-12-09.6">
 <meta name="description" content="New Super Agriculture Engineers (NSAE), Meerut: 45+ years, ISO 9001:2015 certified maker of automatic potato planters, potato diggers, potato cutting machine, disc harrow and cultivator. Call or WhatsApp 82189 04195.">
 <link rel="icon" href="media/logo.png">
 <link rel="canonical" href="https://dashxs.github.io/newsuperagriculture/">
@@ -69,7 +69,8 @@ a{color:inherit}img{max-width:100%;display:block}
 
 <style>
 .hero{position:relative;background:#1d140e;color:#fff;overflow:hidden}
-.hero>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero>picture{display:contents}
+.hero picture img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,5,.92) 0%,rgba(18,10,5,.78) 38%,rgba(18,10,5,.1) 72%)}
 .hero .txt{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,104px) max(5vw,16px);min-height:clamp(520px,74vh,680px);display:flex;flex-direction:column;justify-content:center}
 .hero .badge{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -87,14 +88,14 @@ a{color:inherit}img{max-width:100%;display:block}
 .coin .b small{display:block;font:600 13px Barlow,sans-serif;margin-top:4px}
 @keyframes flip{0%{transform:rotateY(0)}45%{transform:rotateY(180deg)}50%{transform:rotateY(180deg)}95%{transform:rotateY(360deg)}100%{transform:rotateY(360deg)}}
 @media(max-width:760px){.coin{width:92px;height:92px;top:188px;right:16px}.coin .b{font-size:14px}.coin .b small{font-size:11px}}
-@media(max-width:760px){.hero>img{position:relative;height:280px}.hero::after{display:none}.hero .txt{min-height:0;padding-block:28px 32px}}
+@media(max-width:760px){.hero picture img{position:relative;height:280px}.hero::after{display:none}.hero .txt{min-height:0;padding-block:28px 32px}}
 .facts{background:var(--red);color:#fff}
 .facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;padding:18px max(5vw,16px)}
 .facts b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif}
 .facts span{font-size:15px}
 </style>
 <section class="hero" id="home">
-<img src="media/hero.jpg" alt="New Super potato digger, freshly painted green, in the Meerut workshop yard">
+<picture><source media="(max-width:760px)" srcset="media/hero-m.jpg"><img src="media/hero.jpg" alt="New Super potato planter, cutting machine and potato digger"></picture>
 <div class="coin" aria-hidden="true"><div class="in"><div class="f"><img src="media/logo.png" alt=""></div><div class="f b"><span>ISO<br>9001:2015<small>Certified</small></span></div></div></div>
 <div class="txt">
 <div class="badge"><span>ISO 9001:2015 certified</span><span>Approved by Govt. of India</span></div>
