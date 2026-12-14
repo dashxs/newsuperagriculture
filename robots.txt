@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dashxs.github.io/newsuperagriculture/sitemap.xml
