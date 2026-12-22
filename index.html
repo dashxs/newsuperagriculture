@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>New Super Agriculture Engineers, Meerut UP | Potato Planter, Potato Digger, Groundnut Digger</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-22.8">
+<meta name="build" content="2026-12-22.9">
 <meta name="description" content="New Super Agriculture Engineers (NSAE), Meerut: 45+ years, ISO 9001:2015 certified maker of automatic potato planters, potato diggers, potato cutting machine, groundnut digger and planter, disc harrow and cultivator. Call or WhatsApp 82189 04195.">
 <link rel="icon" href="media/logo.png">
 <link rel="canonical" href="https://dashxs.github.io/newsuperagriculture/">
@@ -159,7 +159,8 @@ dispatch:["Dispatch","Machines are loaded by crane and sent all over India.","di
 let W,tour=!matchMedia("(prefers-reduced-motion:reduce)").matches,cur="all",tm=0,vis=false,load=false,voice=false,muted=false,au=new Audio;au.preload="none";
 const next=()=>go(ORD[(ORD.indexOf(cur)+1)%5]),sb=q("#w3s"),lab=()=>{sb.textContent=voice?"Stop voice":"Play voice";sb.setAttribute("aria-pressed",voice)};
 const say=n=>{if(!voice||!vis)return;document.querySelectorAll("#av video").forEach(v=>v.pause());au.src=`media/voice-${n}.mp3`;au.play().catch(()=>{})};
-au.onended=()=>{if(tour&&voice&&vis){clearTimeout(tm);tm=setTimeout(next,1200)}};
+au.onplay=()=>{window.w3busy=true};au.onpause=()=>{window.w3busy=false};
+au.onended=()=>{window.w3busy=false;if(tour&&voice&&vis){clearTimeout(tm);tm=setTimeout(next,1200)}};
 sb.onclick=()=>{voice=!voice;muted=!voice;lab();voice?go(cur):au.pause()};
 document.addEventListener("play",e=>{if(e.target.closest&&e.target.closest("#av"))au.pause()},true);
 const mark=()=>S.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="tour"?tour:!tour&&b.dataset.v===cur));
@@ -297,11 +298,11 @@ show("all")})();
 <div class="vids" id="av">
 <article class="vid wide"><video controls playsinline preload="none" poster="media/turmeric.jpg"><source src="media/turmeric.mp4?v=6" type="video/mp4"></video><div><h3>Digging turmeric</h3><span>New Super digger lifting haldi in the field, explained in Hindi · 19 sec</span></div></article>
 <article class="vid"><video controls playsinline preload="none" poster="media/promo.jpg"><source src="media/promo.mp4" type="video/mp4"></video><div><h3>Harvest to planting</h3><span>Red potato digger in the field, then the automatic planter at work · 30 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/planting.jpg"><source src="media/planting.mp4?v=6" type="video/mp4"></video><div><h3>Planting in the field</h3><span>Automatic potato planter making ridges and sowing, with Hindi voice-over · 44 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/digging.jpg"><source src="media/digging.mp4?v=6" type="video/mp4"></video><div><h3>Digging at harvest</h3><span>New Super potato digger lifting the crop · 28 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/redpaint.jpg"><source src="media/redpaint.mp4?v=6" type="video/mp4"></video><div><h3>Fresh diggers ready</h3><span>Newly painted potato diggers in the workshop · 36 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/dispatch.jpg"><source src="media/dispatch.mp4?v=6" type="video/mp4"></video><div><h3>Dispatch to customers</h3><span>Machines loaded on a truck after final checking · 12 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/workshop.jpg"><source src="media/workshop.mp4?v=6" type="video/mp4"></video><div><h3>Inside our workshop</h3><span>Planters and diggers ready for dispatch · 56 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/planting.jpg?v=8"><source src="media/planting.mp4?v=8" type="video/mp4"></video><div><h3>Planting in the field</h3><span>Automatic potato planter making ridges and sowing, explained in Hindi · 46 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/digging.jpg?v=8"><source src="media/digging.mp4?v=8" type="video/mp4"></video><div><h3>Digging at harvest</h3><span>New Super potato digger lifting the crop, explained in Hindi · 29 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/redpaint.jpg?v=8"><source src="media/redpaint.mp4?v=8" type="video/mp4"></video><div><h3>Fresh diggers ready</h3><span>Newly painted potato diggers in the workshop, explained in Hindi · 38 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/dispatch.jpg?v=8"><source src="media/dispatch.mp4?v=8" type="video/mp4"></video><div><h3>Dispatch to customers</h3><span>Machines loaded on a truck after final checking · 16 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/workshop.jpg?v=8"><source src="media/workshop.mp4?v=8" type="video/mp4"></video><div><h3>Inside our workshop</h3><span>Planters and diggers ready for dispatch, explained in Hindi · 57 sec</span></div></article>
 </div>
 <div class="photos" id="ap" hidden></div>
 </div></section>
@@ -519,7 +520,7 @@ grid.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||still)return
 grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("tilt");c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
 // auto update
 const BUILD=document.querySelector('meta[name=build]').content;
-async function check(){try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const h=await r.text();const m=h.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==BUILD)location.reload()}catch(e){}}
+async function check(){try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const h=await r.text();const m=h.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==BUILD&&!window.w3busy&&![...document.querySelectorAll("video")].some(v=>!v.paused&&!v.ended))location.reload()}catch(e){}}
 setTimeout(check,15000);setInterval(check,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check);addEventListener("online",check);
 }
 </script>
