@@ -5,7 +5,7 @@
 <title>New Super Agriculture Engineers, Meerut UP | Potato Planter, Potato Digger, Groundnut Digger</title>
 <meta name="claude:search" content="Website for a farm machinery maker: automatic potato planters, potato diggers, potato cutting machine, disc harrow and 9 tine cultivator. Visitors spin a 3D showroom of real machine photos, browse product photos with specs, watch videos of machines in the field and workshop, and send a price inquiry on WhatsApp. Real photo hero, red and green brand colours. A manufacturer catalogue or implement brochure.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-14.2">
+<meta name="build" content="2026-12-22.1">
 <meta name="description" content="New Super Agriculture Engineers (NSAE), Meerut: 45+ years, ISO 9001:2015 certified maker of automatic potato planters, potato diggers, potato cutting machine, groundnut digger and planter, disc harrow and cultivator. Call or WhatsApp 82189 04195.">
 <link rel="icon" href="media/logo.png">
 <link rel="canonical" href="https://dashxs.github.io/newsuperagriculture/">
@@ -342,7 +342,7 @@ const P=[
  {n:"Potato Cutting Machine",c:"Potato Planter",ph:["p-cutter.jpg"],u:"Cuts seed potatoes into pieces before planting, saving hours of hand work.",sp:{Material:"Mild steel",Colour:"Red",Supply:"10 units / month"}},
  {n:"Single Jaal Potato Digger",c:"Potato Digger",pop:"Popular",ph:["m-digger-green.jpg","p-digger1.jpg"],u:"Lifts potatoes out of the ridge and shakes off soil on one jaal, leaving tubers on top.",sp:{Material:"Cast iron",Drive:"Belt drive",Supply:"10 units / month"}},
  {n:"Double Jaal Potato Digger",c:"Potato Digger",pop:"Popular",ph:["m-digger-blue.jpg","m-digger-blue2.jpg","p-digger2.jpg"],u:"Two jaals shake out more soil, useful in heavier or damp fields.",sp:{Material:"Cast iron",Drive:"Belt drive",Supply:"10 units / month"}},
- {n:"Mounted Disc Harrow",c:"Disc Harrow",art:"harrow",ph:[],u:"Breaks clods and mixes crop residue after ploughing, leaving a level seedbed.",sp:{Mounting:"Tractor mounted",Material:"Cast iron",Supply:"15 units / month"}},
+ {n:"Mounted Disc Harrow",c:"Disc Harrow",rep:1,ph:["p-discharrow-rep.jpg"],u:"Breaks clods and mixes crop residue after ploughing, leaving a level seedbed.",sp:{Mounting:"Tractor mounted",Material:"Cast iron",Supply:"15 units / month"}},
  {n:"9 Tine Cultivator",c:"Cultivation Machinery",pop:"Popular",ph:["p-cultivator.jpg"],u:"Nine tines loosen the soil and pull out weeds between crops.",sp:{Tines:"9",Material:"Mild steel",Supply:"15 units / month"}}
 ];
 const ART={harrow:`<svg viewBox="0 0 400 300" role="img" aria-label="Animated drawing of a mounted disc harrow"><defs><pattern id="g1" width="25" height="25" patternUnits="userSpaceOnUse"><path class="ar-grid" d="M25 0H0V25"/></pattern></defs><rect width="400" height="300" fill="url(#g1)"/>
@@ -369,7 +369,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 // all photos for the viewer
 const ALL=[...EXTRA.map(([f,t])=>({f,t}))];
-P.forEach(p=>p.ph.forEach(f=>ALL.push({f,t:p.n})));
+P.forEach(p=>p.ph.forEach(f=>ALL.push({f,t:p.rep?p.n+" (representative image)":p.n})));
 const idx=f=>ALL.findIndex(x=>x.f===f);
 let cat="All",q="";const cur={};
 const tabs=$("tabs"),grid=$("grid"),sel=$("p");
@@ -377,7 +377,7 @@ tabs.innerHTML=["All",...LINES].map(c=>`<button type="button" data-c="${esc(c)}"
 function pic(p,i){const f=p.ph[cur[i]||0];
  if(!f&&p.art)return `<div class="pic art">${ART[p.art]}${p.pop?`<span class="pop">${esc(p.pop)}</span>`:""}<span class="ill">NEW SUPER AGRICULTURE ENGINEERS</span></div>`;
  if(!f)return `<div class="pic"><div class="nopic"><img src="media/logo.png" alt="">NEW SUPER AGRICULTURE ENGINEERS</div></div>`;
- return `<div class="pic"><img src="media/${esc(f)}" alt="${esc(p.n)}" loading="lazy" data-zoom="${idx(f)}">${p.pop?`<span class="pop">${esc(p.pop)}</span>`:""}${p.ph.length>1?`<span class="cnt">${p.ph.length} photos</span>`:""}</div>`+
+ return `<div class="pic"><img src="media/${esc(f)}" alt="${esc(p.n)}" loading="lazy" data-zoom="${idx(f)}">${p.pop?`<span class="pop">${esc(p.pop)}</span>`:""}${p.rep?`<span class="ill">Representative image</span>`:""}${p.ph.length>1?`<span class="cnt">${p.ph.length} photos</span>`:""}</div>`+
  (p.ph.length>1?`<div class="thumbs">${p.ph.map((x,k)=>`<button type="button" data-p="${i}" data-k="${k}" aria-pressed="${k===(cur[i]||0)}" aria-label="Photo ${k+1} of ${esc(p.n)}"><img src="media/${esc(x)}" alt="" loading="lazy"></button>`).join("")}</div>`:"")}
 function render(){
  const list=P.map((p,i)=>[p,i]).filter(([p])=>(cat==="All"||p.c===cat)&&(p.n+" "+p.c).toLowerCase().includes(q));
