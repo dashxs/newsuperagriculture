@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>New Super Agriculture Engineers, Meerut UP | Potato Planter, Potato Digger, Groundnut Digger</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-22.6">
+<meta name="build" content="2026-12-22.7">
 <meta name="description" content="New Super Agriculture Engineers (NSAE), Meerut: 45+ years, ISO 9001:2015 certified maker of automatic potato planters, potato diggers, potato cutting machine, groundnut digger and planter, disc harrow and cultivator. Call or WhatsApp 82189 04195.">
 <link rel="icon" href="media/logo.png">
 <link rel="canonical" href="https://dashxs.github.io/newsuperagriculture/">
@@ -172,7 +172,7 @@ const fb=q("#w3f"),full=on=>{S.classList.toggle("full",on);document.documentElem
 fb.onclick=()=>full(!S.classList.contains("full"));
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&S.classList.contains("full"))full(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&S.classList.contains("full"))full(false)});
-q("#w3v").onclick=()=>{const f=I[cur][2];stop();au.pause();full(false);const t=document.querySelector('.atabs [data-a="v"]');t&&t.click();const s=document.querySelector(`#av source[src*="${f}.mp4"]`),v=s&&s.closest("video");if(v){v.scrollIntoView({block:"center"});v.play().catch(()=>{})}};
+q("#w3v").onclick=()=>{const f=I[cur][2];stop();au.pause();full(false);const t=document.querySelector('.atabs [data-a="v"]');t&&t.click();const s=document.querySelector(`#av source[src*="/${f}.mp4"]`),v=s&&s.closest("video");if(v){v.scrollIntoView({block:"center"});v.play().catch(()=>{})}};
 const boot=()=>{if(load)return;load=true;const s=document.createElement("script");s.src="media/world3d.js?v=1";s.onload=()=>NSWorld.start(S,{ontouch:stop}).then(w=>{W=w;S.classList.add("live");w.run(vis);w.evening(q("#w3e").getAttribute("aria-pressed")==="true");w.zoom(S.classList.contains("full"));if(vis)go(cur)}).catch(()=>{S.querySelector("canvas").remove()});document.head.appendChild(s)};
 new IntersectionObserver(e=>{if(e[0].isIntersecting)boot()},{rootMargin:"500px"}).observe(S);
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(W){W.run(vis);if(vis)go(cur);else{clearTimeout(tm);au.pause()}}},{threshold:.05}).observe(S);
@@ -295,11 +295,11 @@ show("all")})();
 <div class="atabs" role="group" aria-label="Album view"><button type="button" data-a="v" aria-pressed="true">Videos (6)</button><button type="button" data-a="p" aria-pressed="false" id="pcount">Photos</button></div>
 <div class="vids" id="av">
 <article class="vid"><video controls playsinline preload="none" poster="media/promo.jpg"><source src="media/promo.mp4" type="video/mp4"></video><div><h3>Harvest to planting</h3><span>Red potato digger in the field, then the automatic planter at work · 30 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/planting.jpg"><source src="media/planting.mp4" type="video/mp4"></video><div><h3>Planting in the field</h3><span>Automatic potato planter making ridges and sowing, with Hindi voice-over · 44 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/digging.jpg"><source src="media/digging.mp4" type="video/mp4"></video><div><h3>Digging at harvest</h3><span>New Super potato digger lifting the crop · 28 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/redpaint.jpg"><source src="media/redpaint.mp4" type="video/mp4"></video><div><h3>Fresh diggers ready</h3><span>Newly painted potato diggers in the workshop · 36 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/dispatch.jpg"><source src="media/dispatch.mp4" type="video/mp4"></video><div><h3>Dispatch to customers</h3><span>Machines loaded on a truck after final checking · 12 sec</span></div></article>
-<article class="vid"><video controls playsinline preload="none" poster="media/workshop.jpg"><source src="media/workshop.mp4" type="video/mp4"></video><div><h3>Inside our workshop</h3><span>Planters and diggers ready for dispatch · 56 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/planting.jpg"><source src="media/planting.mp4?v=6" type="video/mp4"></video><div><h3>Planting in the field</h3><span>Automatic potato planter making ridges and sowing, with Hindi voice-over · 44 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/digging.jpg"><source src="media/digging.mp4?v=6" type="video/mp4"></video><div><h3>Digging at harvest</h3><span>New Super potato digger lifting the crop · 28 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/redpaint.jpg"><source src="media/redpaint.mp4?v=6" type="video/mp4"></video><div><h3>Fresh diggers ready</h3><span>Newly painted potato diggers in the workshop · 36 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/dispatch.jpg"><source src="media/dispatch.mp4?v=6" type="video/mp4"></video><div><h3>Dispatch to customers</h3><span>Machines loaded on a truck after final checking · 12 sec</span></div></article>
+<article class="vid"><video controls playsinline preload="none" poster="media/workshop.jpg"><source src="media/workshop.mp4?v=6" type="video/mp4"></video><div><h3>Inside our workshop</h3><span>Planters and diggers ready for dispatch · 56 sec</span></div></article>
 </div>
 <div class="photos" id="ap" hidden></div>
 </div></section>
